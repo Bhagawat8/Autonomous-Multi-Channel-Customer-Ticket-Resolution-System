@@ -1,6 +1,6 @@
 # Failure Modes & Responses
 
-This document describes how the Apex agent behaves when things go wrong. It is aligned with the hackathon requirements (timeouts/malformed tool data, concurrency, ambiguous tickets) and with operational expectations.
+This document describes how the Apex agent behaves when things go wrong. It is aligned with production system design requirements (timeouts/malformed tool data, concurrency, ambiguous tickets) and with operational expectations.
 
 ## 1) Tool timeouts / transient upstream errors (simulated)
 

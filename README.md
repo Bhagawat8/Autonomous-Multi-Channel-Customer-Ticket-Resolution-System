@@ -2,7 +2,22 @@
 
 > An AI-powered customer support system that automatically reads, triages, and resolves e-commerce support tickets — without any human intervention.
 
-![Architecture](architecture.png)
+```mermaid
+graph TD
+    classDef default fill:#1f2937,stroke:#3b82f6,stroke-width:2px,color:#f3f4f6;
+    classDef highlight fill:#1e3a8a,stroke:#60a5fa,stroke-width:2px,color:#ffffff;
+    
+    A[Incoming Customer Ticket] --> B[Validation & Triage Engine]
+    B --> C{LangGraph Agent Loop}
+    C -->|Reads DB| D[get_customer / get_order / search_knowledge_base]
+    C -->|Writes DB / Replies| E[issue_refund / send_reply / escalate]
+    D -.->|Context Feedback| C
+    E -.->|Decision Action| C
+    C --> F[3-Layer Safety Net Recovery]
+    F --> G[Structured Audit Log]
+    
+    class C highlight;
+```
 
 ---
 
@@ -386,7 +401,7 @@ Customer Ticket
 
 ## 📄 License
 
-This project was built for the **Ksolve Hackathon 2026**. See the original problem statement in [`documentation/Hackathon_2026.pdf`](documentation/Hackathon_2026.pdf).
+This project is open-source and available under the MIT License. Feel free to use and adapt it for your personal or commercial applications.
 
 ---
 

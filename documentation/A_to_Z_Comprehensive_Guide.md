@@ -222,18 +222,12 @@ The repository is modular and structured as a standard Python package, facilitat
 │   ├── knowledge-base.md         # Policy manual source of truth
 │   └── audit_log.json            # Compiled ticket execution audits
 │
-├── deleted_files/                # DELETED FILES PRESERVED DIRECTORY
-│   ├── requirements-dev.txt      # Legacy development requirements
-│   ├── failure_modes.md          # Legacy root failure modes documentation
-│   └── Hackathon_2026_text.txt   # Legacy root hackathon parameters text
-│
 ├── documentation/                # PROJECT INFORMATION & DOCUMENTATION
 │   ├── .env.example              # Template configuration for environment keys
 │   ├── A_to_Z_Comprehensive_Guide.md # Comprehensive engineering manual
 │   ├── project_guide.md          # Project roadmap and technical manual
 │   ├── failure_modes.md          # Active failure scenarios documentation
-│   ├── Hackathon_2026.pdf        # Original Hackathon PDF guidelines
-│   └── Hackathon_2026_text.txt   # Extracted guidelines text file
+│   └── problem_statement.txt     # System problem statement & constraints
 │
 ├── apex_agent/                   # CORE PYTHON PACKAGE DIRECTORY
 │   ├── __init__.py               # Package initializer
