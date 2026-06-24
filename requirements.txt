@@ -1,0 +1,15 @@
+# Core Runtime Dependencies
+pydantic>=2.6
+email-validator>=2.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+langgraph>=0.2.0
+python-dotenv>=1.0.0
+fastapi>=0.110.0
+uvicorn>=0.28.0
+
+# Development, Testing, and Visualization
+pytest>=8.0
+pytest-asyncio>=0.24
+ruff>=0.6.0
+matplotlib>=3.8

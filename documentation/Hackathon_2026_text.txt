@@ -1,0 +1,165 @@
+Build an AI Agent That Actually Ships. A challenge in Agentic AI engineering. Not a demo. Not a toy. Something real.
+
+PROBLEM STATEMENT - Autonomous Support Resolution Agent
+ShopWave receives hundreds of support tickets daily. Most are repetitive - but all go to humans. Your job: build an agent that resolves them autonomously.
+(Sample Data: find In directory)
+
+1. Ingest
+Tickets from simulated source
+
+2. Classify & Triage
+By urgency, category, and resolvability
+
+3. Autonomously Resolve
+Use tools to take action - don't just classify and stop
+
+4. Escalate Intelligently
+When uncertain, hand off with a structured summary
+
+5. Audit Every Decision
+Log tool calls, reasoning, and outcomes - not just final answers
+
+
+CONSTRAINTS --> Rules Your Agent Must Follow
+1. Chain
+Must make at least 3 tool calls in a single reasoning chain. E.g.,
+lookup user → check order → send reply.
+2. Recover
+Must gracefully handle tool failures - at least one tool will timeout or return malformed data. Don't crash.
+3. Concurrency
+Tickets must be processed concurrently, not one-by-one. Sequential processing will be penalised. 
+4. Explain
+Every decision must be explainable. No black-box outputs.
+
+
+TOOLS --> You Implement the Mocks. We Evaluate How.
+1. READ / LOOKUP
+
+a) get_order(order_id)
+Order details, status, timestamps
+check_refund_eligibility(order_id)
+Returns eligibility + reason. May throw errors.
+
+b) get_customer(email)
+Customer profile, tier, history
+issue_refund(order_id, amount)
+IRREVERSIBLE - must check eligibility first
+
+c) get_product(product_id)
+Product metadata, category, warranty
+send_reply(ticket_id, message)
+Sends response to the customer
+
+d) search_knowledge_base(query)
+Policy & FAQ semantic search
+
+2. WRITE / ACT
+
+a) check_refund_eligibility(order_id)
+Returns eligibility + reason. May throw errors.
+
+b) issue_refund(order_id, amount)
+IRREVERSIBLE - must check eligibility first
+
+c) send_reply(ticket_id, message)
+Sends response to the customer
+
+d) escalate(ticket_id, summary, priority)
+Routes to human with full context
+
+
+RECOMMENDED STACK & TIPS 
+1. STACK OPTIONS 
+
+a) Orchestration
+LangGraph, AutoGen, or custom ReAct loop
+
+b) LLMs
+Anthropic, deepseek
+
+c) Language
+Python preferred
+
+d) Infra
+Local-first is fine. Docker also need.
+
+2. WHAT SEPARATES GOOD FROM GREAT
+
+a)Retry budgets
+Backoff on tool failures, not silent errors
+
+b) Dead-letter queues
+Failed tickets don't disappear — they get logged
+
+c) Confidence calibration
+Your agent should know what it doesn't know
+
+d) Schema validation
+Validate tool outputs before acting on them
+
+
+DELIVERABLES | Submission Checklist
+1. Working Agent
+Runnable code with a clear entry point. README is mandatory.
+
+2. Architecture Diagram
+1-page: agent loop, tool design, memory/state management
+
+3. Failure Mode Analysis
+At least 3 failure scenarios documented with how your system responds
+
+4. Demo Run
+Live or recorded — processing all 20 mock tickets end-to-end
+
+Step 1 - Push your code to GitHub
+Create a public GitHub repository named hackathon2026-[your-name]. Make sure your entire project is pushed before the deadline. Commits after the deadline will not be considered.
+
+
+Step 2 — Ensure your repo includes the following:
+● README.md - Setup instructions, how to run the agent, and your tech stack. Missing README = automatic 10 point deduction.
+● architecture.pdf or architecture.png - Your 1-page agent loop and tool design diagram.
+● failure_modes.md - At least 3 documented failure scenarios and how your system handles them.
+● audit_log.json or audit_log.txt - Generated output from your demo run showing tool calls, reasoning, and decisions for all 20 tickets.
+● Recorded Demo
+
+Step 3 - Record or prepare your demo
+Run your agent against the provided data and either record a short screen recording (MP4, max 5 mins) or be ready to run it live during judging. Upload the recording to the repo.
+
+Step 4 - Check before you submit
+● No hardcoded API keys or secrets anywhere in the repo
+Your agent runs with a single command (document it in the README)
+● All 5 deliverables are present and named correctly
+● Your audit log covers all 20 tickets
+
+Step 5 - Submit the form
+Fill out the submission form at https://forms.gle/dXkrnQr7vDkxraqZ7 with:
+● Your name
+● GitHub repo link
+● One line on the biggest challenge you faced
+
+
+JUDGING | 100 Points Total
+
+Production Readiness - 30 pts
+Modularity, error handling, logging, security 30%
+
+Agentic Design & Thoughtfulness - 10 pts
+Agent loop quality, tool design, when NOT to act 10%
+
+Engineering Depth - 30 pts
+Concurrency, mock quality, state management, code quality 30%
+
+Evaluation & Self-awareness -10 pts
+Confidence scoring, failure awareness, feedback loop 10%
+
+Presentation, Deployment -20 pts
+Explain every decision. Live Application 20%
+
+
+RULES | Don't Get Tripped Up
+1. FATAL No working demo → not evaluated at all
+2. FATAL Agent only does single-step LLM calls with no real tool use → disqualified as agentic
+3. FATAL Hardcoded API keys anywhere in the repo — immediate security flag
+4. FATAL README missing from submitted repo and architecture documents
+
+

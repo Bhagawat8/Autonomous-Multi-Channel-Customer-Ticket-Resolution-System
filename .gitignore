@@ -1,0 +1,14 @@
+.env
+.venv/
+venv/
+ksolve/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+*.mp4
+.DS_Store
+test.py

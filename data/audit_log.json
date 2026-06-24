@@ -1,0 +1,74 @@
+[
+  {
+    "ticket_id": "TKT-001",
+    "started_at": "2026-06-16T17:10:14.602587+00:00",
+    "finished_at": "2026-06-16T17:10:15.358804+00:00",
+    "model": "gpt-5-nano",
+    "outcome": "escalated",
+    "triage": {
+      "signals": {
+        "mentions_damage": false,
+        "mentions_wrong_item": false,
+        "mentions_defect": true,
+        "mentions_warranty": false,
+        "mentions_photo": false,
+        "mentions_cancel": false,
+        "mentions_dispute_or_lawyer": false,
+        "mentions_tier_or_instant_refund": false
+      },
+      "customer_found": true,
+      "preflight_escalate": false,
+      "preflight_escalate_reason": "",
+      "as_of": "2024-03-15"
+    },
+    "tool_events": [
+      {
+        "tool": "escalate",
+        "args": {
+          "ticket_id": "TKT-001",
+          "summary": "Automated agent did not complete a terminal action (send_reply or escalate). Queued for human review. invoke_error=Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************n-AA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}",
+          "priority": "high"
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-001",
+          "escalation_id": "ESC-21939149C9",
+          "priority": "high"
+        },
+        "retries_used": 0,
+        "result_sha256_16": "7f5ab2a074b270b6"
+      },
+      {
+        "tool": "send_reply",
+        "args": {
+          "ticket_id": "TKT-001",
+          "message": "Hi Alice,\n\nThank you for reaching out. Your case has been escalated to a specialist who will review it and follow up with you shortly. We appreciate your patience.\n\nWarm regards,\nApex Support"
+        },
+        "result": {
+          "ok": true,
+          "ticket_id": "TKT-001",
+          "message_id": "MSG-07A699449D"
+        },
+        "retries_used": 0,
+        "result_sha256_16": "03d0704f30316d25"
+      }
+    ],
+    "tool_event_count": 2,
+    "distinct_tool_count": 2,
+    "min_tool_calls_satisfied": false,
+    "langchain_tool_trace": [],
+    "customer_reply_sent": true,
+    "final_assistant_text": null,
+    "error": "InvokeError: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************n-AA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'code': 'invalid_api_key', 'param': None}, 'status': 401}",
+    "terminal_action_satisfied": true,
+    "forced_terminal_escalation": true,
+    "terminal_repairs_used": 0,
+    "invoke_error_recovered": true,
+    "rule_based_confidence": 0.68,
+    "rule_flags": [
+      "low_tool_depth_by_trace_or_events",
+      "forced_escalation_missing_terminal_tools",
+      "recovered_from_invoke_error"
+    ]
+  }
+]
